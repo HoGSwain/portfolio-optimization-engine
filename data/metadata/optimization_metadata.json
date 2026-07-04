@@ -1,0 +1,17 @@
+{
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "GOOG",
+    "SPY"
+  ],
+  "source": "synthetic",
+  "annual_risk_free_rate": 0.02,
+  "allow_short": false,
+  "annualization_factor": 252,
+  "generated_utc": "2026-07-04T10:59:51.526420+00:00",
+  "weights_checksum_md5": "b51ee6ae5bcb1919ae01a0d0ddb3b12b",
+  "frontier_checksum_md5": "fa574ae65f1e6c9f1c4e629378f80cec",
+  "package_version": "0.1.0",
+  "optimization_version": "1.0.0"
+}

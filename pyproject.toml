@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poe"
+version = "0.1.0"
+description = "Portfolio Optimization Engine — AIFEL Project 3: mean-variance optimization, minimum-variance and maximum-Sharpe portfolios, and the efficient frontier, built on Projects 1-2 (fmde, pae)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AIFEL Portfolio" }]
+dependencies = [
+    "pae @ git+https://github.com/HoGSwain/portfolio-analytics-engine.git",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "pyarrow>=14.0",
+    "typer>=0.12",
+    "loguru>=0.7",
+    "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.5", "black>=24.0"]
+notebook = ["matplotlib>=3.8", "ipykernel>=6.0"]
+
+[project.scripts]
+poe = "poe.main:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
