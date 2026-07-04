@@ -63,7 +63,7 @@ Every formulation and the risk-free-rate source are documented in
 [`docs/methodology.md`](docs/methodology.md).
 
 ### Validation
-- **35 automated tests** (`pytest`) validating every method against a closed-form
+- **38 automated tests** (`pytest`) validating every method against a closed-form
   solution or a mathematical invariant — e.g. minimum-variance is exactly
   inverse-variance weighting for uncorrelated assets, the tangency Sharpe equals
   `√(SR₁²+SR₂²)`, the frontier is U-shaped, all weights sum to 1, and the
@@ -133,6 +133,21 @@ and the ex-ante/ex-post identity, ticker-indexed weights, raising on an undefine
 tangency, distinct output filenames — is documented with full reasoning in
 **[`docs/assumptions.md`](docs/assumptions.md)**.
 
+## 6. Explainability
+
+Every run emits a deterministic, plain-language **explanation** of its results —
+the sixth AIFEL question, *"Can you explain every financial conclusion the
+system reaches?"* `poe.explain.explain()` states why the minimum-variance
+portfolio lowers risk (the diversification gain), how the tangency portfolio
+reaches its Sharpe (which assets it tilts toward), and how optimization compares
+to naive equal weighting — plus an explicit limitations list (mean-variance's
+sensitivity to expected-return estimates, the uncorrelated-synthetic caveat,
+historical-not-predictive, human oversight). It is exposed on
+`OptimizationResult.explanation`, appended to every report, and generated from
+the actual numbers — never by a language model. Full detail plus the
+explainability & governance checklist is in
+**[`docs/explainability.md`](docs/explainability.md)**.
+
 ---
 
 ## Repository Structure
@@ -140,9 +155,9 @@ tangency, distinct output filenames — is documented with full reasoning in
 portfolio-optimization-engine/
 ├── README.md, LICENSE, pyproject.toml, requirements.txt, CHANGELOG.md, CONTRIBUTING.md
 ├── data/{raw, cleaned, processed, sample, metadata}/
-├── docs/{architecture, methodology, validation, assumptions, api, references}.md
-├── src/poe/{source, optimize, storage, reporting, utils}/
-├── tests/                  # 35 passing pytest tests
+├── docs/{architecture, methodology, validation, assumptions, explainability, api, references}.md
+├── src/poe/{source, optimize, storage, reporting, utils}/ + explain.py
+├── tests/                  # 38 passing pytest tests
 ├── notebooks/              # reproducible chart-generation script
 ├── reports/                # generated Markdown optimization report
 ├── screenshots/            # efficient frontier + weights charts

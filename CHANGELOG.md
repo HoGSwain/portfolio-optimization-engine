@@ -3,6 +3,17 @@
 All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+### Added
+- Explainability layer (`poe.explain`): a deterministic, plain-language
+  interpretation of the optimization (the diversification gain, the tangency
+  tilt, vs equal weighting) plus limitations/assumptions, generated from the
+  actual values, exposed on `OptimizationResult.explanation` and appended to
+  every Markdown report. The sixth AIFEL question.
+- `docs/explainability.md` with the explainability & governance checklist.
+### Changed
+- Pinned the `pae` git dependency to a specific commit for reproducible builds.
+
 ## [0.1.0] - 2026-07-04
 ### Added
 - Initial release of the Portfolio Optimization Engine (POE), AIFEL Project 3.

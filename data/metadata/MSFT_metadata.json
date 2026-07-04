@@ -1,7 +1,7 @@
 {
   "ticker": "MSFT",
   "source": "synthetic",
-  "download_timestamp_utc": "2026-07-04T10:59:50.612546+00:00",
+  "download_timestamp_utc": "2026-07-04T15:40:56.259127+00:00",
   "row_count": 1305,
   "checksum_md5": "ad7be7fb640a5a32a47d2377d89c045a",
   "package_version": "0.1.0",

@@ -13,6 +13,7 @@ from typing import Dict, Optional, Sequence
 
 import pandas as pd
 
+from poe.explain import Explanation
 from poe.optimize.optimizer import OptimizedPortfolio
 
 _LABEL = {
@@ -39,6 +40,7 @@ def generate_report(
     risk_free_rate: float,
     allow_short: bool,
     output_dir: Path,
+    explanation: Optional[Explanation] = None,
     filename: str = "optimization_report.md",
 ) -> Path:
     asset_order = list(portfolios[0].weights.index)
@@ -107,6 +109,9 @@ def generate_report(
         "[`docs/methodology.md`](../docs/methodology.md).",
         "",
     ]
+
+    if explanation is not None:
+        lines += ["", explanation.to_markdown(), ""]
 
     output_dir.mkdir(parents=True, exist_ok=True)
     path = output_dir / filename

@@ -25,6 +25,7 @@ from poe.optimize.optimizer import (
     max_sharpe_weights,
     min_variance_weights,
 )
+from poe.explain import explain, Explanation
 from poe.reporting.report import generate_report
 from poe.source.returns_source import annualized_moments, get_returns
 from poe.storage.manager import save_all
@@ -46,6 +47,7 @@ class OptimizationResult:
     weights: pd.DataFrame
     storage_paths: dict
     report_path: Path
+    explanation: Explanation
 
 
 def run_optimization(
@@ -120,6 +122,7 @@ def run_optimization(
         SETTINGS.processed_dir,
         SETTINGS.metadata_dir,
     )
+    explanation = explain(portfolios, frontier, cov, source, allow_short, risk_free_rate)
     report_path = generate_report(
         portfolios,
         realized,
@@ -129,6 +132,7 @@ def run_optimization(
         risk_free_rate,
         allow_short,
         SETTINGS.reports_dir,
+        explanation,
     )
 
     logger.success(
@@ -148,4 +152,5 @@ def run_optimization(
         weights=weights_frame,
         storage_paths=storage_paths,
         report_path=report_path,
+        explanation=explanation,
     )

@@ -1,4 +1,4 @@
-pae @ git+https://github.com/HoGSwain/portfolio-analytics-engine.git
+pae @ git+https://github.com/HoGSwain/portfolio-analytics-engine.git@1a676758000059c526e3e0cdf8b79da07262a32d
 pandas>=2.0
 numpy>=1.24
 scipy>=1.11

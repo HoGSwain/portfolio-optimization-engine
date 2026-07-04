@@ -1,7 +1,7 @@
 {
   "ticker": "SPY",
   "source": "synthetic",
-  "download_timestamp_utc": "2026-07-04T10:59:51.189261+00:00",
+  "download_timestamp_utc": "2026-07-04T15:40:56.731286+00:00",
   "row_count": 1305,
   "checksum_md5": "26ed5df41dada0bdfe99167314e16529",
   "package_version": "0.1.0",
